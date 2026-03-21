@@ -10,51 +10,46 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.homework.presentation.RepoViewModel
 import com.example.homework.presentation.screens.MainScreen
 import com.example.homework.presentation.screens.RepoDetailsScreen
-import com.example.homework.presentation.RepoViewModel
-
 
 @Composable
-fun MainApp(
+fun AppNavGraph(
     navController: NavHostController,
     viewModel: RepoViewModel
 ) {
-    var selectedTab by remember { mutableStateOf(0) }
+    var activeTab by remember { mutableStateOf(0) }
 
     NavHost(
         navController = navController,
         startDestination = Screen.Main.route
     ) {
-        composable(Screen.Main.route) {
+        composable(route = Screen.Main.route) {
             MainScreen(
                 viewModel = viewModel,
-                onRepoClick = { repo ->
-                    viewModel.selectRepository(repo)
+                onRepoClick = { chosenRepo ->
+                    viewModel.selectRepository(chosenRepo)
                     navController.navigate(Screen.RepoDetails.route)
                 },
-                selectedTab = selectedTab,
-                onTabSelected = { tabIndex ->
-                    selectedTab = tabIndex
-                }
+                selectedTab = activeTab,
+                onTabSelected = { tab -> activeTab = tab }
             )
         }
 
-        composable(Screen.RepoDetails.route) {
-            val selectedRepo = viewModel.selectedRepository.collectAsState().value
+        composable(route = Screen.RepoDetails.route) {
+            val currentRepo = viewModel.selectedRepository.collectAsState().value
 
-            LaunchedEffect(selectedRepo) {
-                if (selectedRepo == null) {
+            LaunchedEffect(currentRepo) {
+                if (currentRepo == null) {
                     navController.popBackStack()
                 }
             }
 
-            if (selectedRepo != null) {
+            if (currentRepo != null) {
                 RepoDetailsScreen(
                     viewModel = viewModel,
-                    onBackClick = {
-                        navController.popBackStack()
-                    }
+                    onBackClick = { navController.popBackStack() }
                 )
             }
         }

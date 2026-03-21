@@ -3,6 +3,7 @@ package com.example.homework.ui.theme
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -15,60 +16,62 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-private val DarkColorScheme = darkColorScheme(
+private val NightColorScheme = darkColorScheme(
     primary = Teal80,
     secondary = TealGrey80,
     tertiary = Amber80,
-    background = SurfaceDark,
     surface = SurfaceDark,
-    onPrimary = SurfaceDark,
-    onSecondary = SurfaceDark,
-    onBackground = OnSurfaceDark,
     onSurface = OnSurfaceDark,
     primaryContainer = ContainerDark,
-    secondaryContainer = ContainerDark
+    onPrimaryContainer = OnSurfaceDark
 )
 
-private val LightColorScheme = lightColorScheme(
+private val DayColorScheme = lightColorScheme(
     primary = Teal40,
     secondary = TealGrey40,
     tertiary = Amber40,
-    background = SurfaceLight,
     surface = SurfaceLight,
-    onPrimary = SurfaceLight,
-    onSecondary = OnSurfaceLight,
-    onBackground = OnSurfaceLight,
     onSurface = OnSurfaceLight,
     primaryContainer = ContainerLight,
-    secondaryContainer = ContainerLight
+    onPrimaryContainer = OnSurfaceLight
 )
 
 @Composable
-fun GithubReposTheme(
+private fun resolveColorScheme(
+    useDarkTheme: Boolean,
+    useDynamicColor: Boolean
+): ColorScheme {
+    if (useDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val ctx = LocalContext.current
+        return if (useDarkTheme) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
+    }
+    return if (useDarkTheme) NightColorScheme else DayColorScheme
+}
+
+@Composable
+fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
+    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-    val view = LocalView.current
-    if (!view.isInEditMode) {
+    val colors = resolveColorScheme(
+        useDarkTheme = darkTheme,
+        useDynamicColor = dynamicColor
+    )
+
+    val currentView = LocalView.current
+    if (!currentView.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            window.statusBarColor = colorScheme.primary.toArgb()
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !darkTheme
+            val activityWindow = (currentView.context as Activity).window
+            activityWindow.statusBarColor = colors.primary.toArgb()
+            WindowCompat.getInsetsController(activityWindow, currentView)
+                .isAppearanceLightStatusBars = darkTheme
         }
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
+        colorScheme = colors,
+        typography = AppTypography,
         content = content
     )
 }
