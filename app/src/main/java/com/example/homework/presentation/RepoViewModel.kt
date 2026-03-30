@@ -2,20 +2,26 @@
     
     import androidx.lifecycle.ViewModel
     import androidx.lifecycle.viewModelScope
+    import com.example.homework.data.models.FilterSettings
     import com.example.homework.data.models.Repository
     import com.example.homework.data.remote.result.ApiResult
+    import com.example.homework.data.repository.FavoritesRepository
+    import com.example.homework.data.repository.FilterRepository
     import com.example.homework.domain.GetRepositoryUseCase
     import com.example.homework.domain.GetReadmeUseCase
     import com.example.homework.domain.SearchRepositoriesUseCase
     import kotlinx.coroutines.flow.MutableStateFlow
     import kotlinx.coroutines.flow.StateFlow
     import kotlinx.coroutines.flow.asStateFlow
+    import kotlinx.coroutines.flow.first
     import kotlinx.coroutines.launch
 
     class RepoViewModel(
         private val searchRepositoriesUseCase: SearchRepositoriesUseCase,
         private val getRepositoryUseCase: GetRepositoryUseCase,
-        private val getReadmeUseCase: GetReadmeUseCase
+        private val getReadmeUseCase: GetReadmeUseCase,
+        private val filterRepository: FilterRepository,
+        private val favoritesRepository: FavoritesRepository
     ) : ViewModel() {
 
         companion object {
@@ -41,12 +47,17 @@
             loadRepositories()
         }
 
-        fun loadRepositories(query: String = DEFAULT_SEARCH_QUERY) {
+        fun loadRepositories(query: String = _searchQuery.value) {
             viewModelScope.launch {
                 _loadingState.value = ApiResult.Loading
                 _searchQuery.value = query
+                
+                val settings = filterRepository.filterSettingsFlow.first()
+                val finalQuery = if (settings.language.isNotBlank()) {
+                    "$query language:${settings.language}"
+                } else query
     
-                when (val result = searchRepositoriesUseCase(query = query)) {
+                when (val result = searchRepositoriesUseCase(query = finalQuery, sort = settings.sortBy, order = settings.order)) {
                     is ApiResult.Success -> {
                         _repositories.value = result.data
                         _loadingState.value = ApiResult.Success(Unit)
@@ -114,4 +125,18 @@
                 selectRepository(currentRepo)
             }
         }
+
+        fun addFavorite(repository: Repository) {
+            viewModelScope.launch {
+                favoritesRepository.addFavorite(repository)
+            }
+        }
+
+        fun removeFavorite(repository: Repository) {
+            viewModelScope.launch {
+                favoritesRepository.removeFavorite(repository.id)
+            }
+        }
+
+        fun isFavorite(id: Long) = favoritesRepository.isFavorite(id)
     }

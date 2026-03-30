@@ -38,8 +38,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.homework.data.models.Repository
 import com.example.homework.presentation.RepoViewModel
+import com.example.homework.presentation.cache.FilterBadgeCache
 import com.example.homework.presentation.components.StateHandler
 import com.example.homework.presentation.components.RepoListItem
+import org.koin.compose.koinInject
 
 /**
  * Главный экран приложения с BottomNavigation и поиском
@@ -90,12 +92,19 @@ fun MainScreen(
             }
             TAB_PROFILE -> {
                 Box(modifier = contentModifier) {
-                    ProfileContent()
+                    com.example.homework.presentation.screens.FavoritesScreen(
+                        onItemClick = onRepoClick
+                    )
                 }
             }
             TAB_SETTINGS -> {
                 Box(modifier = contentModifier) {
-                    SettingsContent()
+                    com.example.homework.presentation.screens.FilterScreen(
+                        onApplyClick = {
+                            viewModel.loadRepositories()
+                            onTabSelected(TAB_REPOS)
+                        }
+                    )
                 }
             }
             else -> {
@@ -119,8 +128,8 @@ private const val TAB_SETTINGS = 2
 
 private fun resolveTabTitle(tab: Int): String = when (tab) {
     TAB_REPOS -> "Репозитории GitHub"
-    TAB_PROFILE -> "Профиль"
-    TAB_SETTINGS -> "Настройки"
+    TAB_PROFILE -> "Избранное"
+    TAB_SETTINGS -> "Фильтры"
     else -> "Репозитории GitHub"
 }
 
@@ -200,11 +209,15 @@ private fun SearchField(onSearch: (String) -> Unit) {
 /**
  * Нижняя навигационная панель приложения
  */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 private fun AppBottomBar(
     currentTab: Int,
     onTabChange: (Int) -> Unit
 ) {
+    val badgeCache: FilterBadgeCache = koinInject()
+    val hasActiveFilters by badgeCache.hasActiveFilters.collectAsState()
+
     NavigationBar {
         NavigationBarItem(
             selected = currentTab == TAB_REPOS,
@@ -215,14 +228,24 @@ private fun AppBottomBar(
         NavigationBarItem(
             selected = currentTab == TAB_PROFILE,
             onClick = { onTabChange(TAB_PROFILE) },
-            icon = { Icon(Icons.Default.Person, contentDescription = "Профиль") },
-            label = { Text("Профиль") }
+            icon = { Icon(Icons.Default.Person, contentDescription = "Избранное") },
+            label = { Text("Избранное") }
         )
         NavigationBarItem(
             selected = currentTab == TAB_SETTINGS,
             onClick = { onTabChange(TAB_SETTINGS) },
-            icon = { Icon(Icons.Default.Settings, contentDescription = "Настройки") },
-            label = { Text("Настройки") }
+            icon = { 
+                androidx.compose.material3.BadgedBox(
+                    badge = {
+                        if (hasActiveFilters) {
+                            androidx.compose.material3.Badge()
+                        }
+                    }
+                ) {
+                    Icon(Icons.Default.Settings, contentDescription = "Фильтры") 
+                }
+            },
+            label = { Text("Фильтры") }
         )
     }
 }
@@ -243,18 +266,7 @@ private fun ProfileContent() {
     }
 }
 
-/**
- * Контент для экрана настроек
- */
 @Composable
 private fun SettingsContent() {
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = androidx.compose.ui.Alignment.Center
-    ) {
-        Text(
-            text = "Экран настроек",
-            style = MaterialTheme.typography.headlineMedium
-        )
-    }
+    // Left for safety, but replaced by FilterScreen directly above
 }
