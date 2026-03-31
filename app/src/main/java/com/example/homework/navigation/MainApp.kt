@@ -33,7 +33,8 @@ fun AppNavGraph(
                     navController.navigate(Screen.RepoDetails.route)
                 },
                 selectedTab = activeTab,
-                onTabSelected = { tab -> activeTab = tab }
+                onTabSelected = { tab -> activeTab = tab },
+                onNavigateToEditProfile = { navController.navigate(Screen.EditProfile.route) }
             )
         }
 
@@ -52,6 +53,12 @@ fun AppNavGraph(
                     onBackClick = { navController.popBackStack() }
                 )
             }
+        }
+
+        composable(route = Screen.EditProfile.route) {
+            com.example.homework.presentation.screens.EditProfileScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
     }
 }

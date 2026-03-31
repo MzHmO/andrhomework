@@ -16,6 +16,11 @@ import com.example.homework.presentation.RepoViewModel
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 import retrofit2.Retrofit
+import com.example.homework.data.repository.UserProfileRepository
+import com.example.homework.data.repository.UserProfileRepositoryImpl
+import com.example.homework.domain.GetUserProfileUseCase
+import com.example.homework.domain.SaveUserProfileUseCase
+import com.example.homework.presentation.ProfileViewModel
 import retrofit2.converter.gson.GsonConverterFactory
 
 val appModule = module {
@@ -54,7 +59,12 @@ val appModule = module {
     
     single { FilterBadgeCache() }
 
+    single<UserProfileRepository> { UserProfileRepositoryImpl(androidContext()) }
+    factory { GetUserProfileUseCase(get()) }
+    factory { SaveUserProfileUseCase(get()) }
+
     viewModel { RepoViewModel(get(), get(), get(), get(), get()) }
+    viewModel { ProfileViewModel(get(), get()) }
     viewModel { com.example.homework.presentation.FilterViewModel(get(), get()) }
     viewModel { com.example.homework.presentation.FavoritesViewModel(get()) }
 }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
@@ -52,7 +53,8 @@ fun MainScreen(
     viewModel: RepoViewModel,
     onRepoClick: (Repository) -> Unit,
     selectedTab: Int,
-    onTabSelected: (Int) -> Unit
+    onTabSelected: (Int) -> Unit,
+    onNavigateToEditProfile: () -> Unit
 ) {
     val repoList = viewModel.repositories.collectAsState().value
     val currentState = viewModel.loadingState.collectAsState().value
@@ -90,7 +92,7 @@ fun MainScreen(
                     )
                 }
             }
-            TAB_PROFILE -> {
+            TAB_FAVORITES -> {
                 Box(modifier = contentModifier) {
                     com.example.homework.presentation.screens.FavoritesScreen(
                         onItemClick = onRepoClick
@@ -104,6 +106,13 @@ fun MainScreen(
                             viewModel.loadRepositories()
                             onTabSelected(TAB_REPOS)
                         }
+                    )
+                }
+            }
+            TAB_USER_PROFILE -> {
+                Box(modifier = contentModifier) {
+                    com.example.homework.presentation.screens.ProfileScreen(
+                        onNavigateToEdit = onNavigateToEditProfile
                     )
                 }
             }
@@ -123,13 +132,15 @@ fun MainScreen(
 }
 
 private const val TAB_REPOS = 0
-private const val TAB_PROFILE = 1
+private const val TAB_FAVORITES = 1
 private const val TAB_SETTINGS = 2
+private const val TAB_USER_PROFILE = 3
 
 private fun resolveTabTitle(tab: Int): String = when (tab) {
     TAB_REPOS -> "Репозитории GitHub"
-    TAB_PROFILE -> "Избранное"
+    TAB_FAVORITES -> "Избранное"
     TAB_SETTINGS -> "Фильтры"
+    TAB_USER_PROFILE -> "Профиль"
     else -> "Репозитории GitHub"
 }
 
@@ -226,9 +237,9 @@ private fun AppBottomBar(
             label = { Text("Репозитории") }
         )
         NavigationBarItem(
-            selected = currentTab == TAB_PROFILE,
-            onClick = { onTabChange(TAB_PROFILE) },
-            icon = { Icon(Icons.Default.Person, contentDescription = "Избранное") },
+            selected = currentTab == TAB_FAVORITES,
+            onClick = { onTabChange(TAB_FAVORITES) },
+            icon = { Icon(Icons.Default.Favorite, contentDescription = "Избранное") },
             label = { Text("Избранное") }
         )
         NavigationBarItem(
@@ -246,6 +257,12 @@ private fun AppBottomBar(
                 }
             },
             label = { Text("Фильтры") }
+        )
+        NavigationBarItem(
+            selected = currentTab == TAB_USER_PROFILE,
+            onClick = { onTabChange(TAB_USER_PROFILE) },
+            icon = { Icon(Icons.Default.Person, contentDescription = "Профиль") },
+            label = { Text("Профиль") }
         )
     }
 }
