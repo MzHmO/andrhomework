@@ -19,6 +19,7 @@ class UserProfileRepositoryImpl(private val context: Context) : UserProfileRepos
         val JOB_TITLE_KEY = stringPreferencesKey("user_job_title")
         val RESUME_URL_KEY = stringPreferencesKey("user_resume_url")
         val AVATAR_URI_KEY = stringPreferencesKey("user_avatar_uri")
+        val FAVORITE_CLASS_TIME_KEY = stringPreferencesKey("user_favorite_class_time")
     }
 
     override fun getUserProfile(): Flow<UserProfile> {
@@ -27,7 +28,8 @@ class UserProfileRepositoryImpl(private val context: Context) : UserProfileRepos
                 fullName = preferences[FULL_NAME_KEY] ?: "",
                 jobTitle = preferences[JOB_TITLE_KEY] ?: "",
                 resumeUrl = preferences[RESUME_URL_KEY] ?: "",
-                avatarUri = preferences[AVATAR_URI_KEY] ?: ""
+                avatarUri = preferences[AVATAR_URI_KEY] ?: "",
+                favoriteClassTime = preferences[FAVORITE_CLASS_TIME_KEY] ?: ""
             )
         }
     }
@@ -38,6 +40,7 @@ class UserProfileRepositoryImpl(private val context: Context) : UserProfileRepos
             preferences[JOB_TITLE_KEY] = profile.jobTitle
             preferences[RESUME_URL_KEY] = profile.resumeUrl
             preferences[AVATAR_URI_KEY] = profile.avatarUri
+            preferences[FAVORITE_CLASS_TIME_KEY] = profile.favoriteClassTime
         }
     }
 }
