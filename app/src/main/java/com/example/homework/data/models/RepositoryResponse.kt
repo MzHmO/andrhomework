@@ -3,7 +3,7 @@ package com.example.homework.data.models
 /**
  * Модель данных, представляющая репозиторий GitHub
  */
-data class Repository(
+data class RepositoryResponse(
     val id: Long,
     val name: String,
     val owner: String,

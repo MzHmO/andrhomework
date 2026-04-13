@@ -1,10 +1,10 @@
 package com.example.homework.data.mock
 
-import com.example.homework.data.models.Repository
+import com.example.homework.data.models.RepositoryResponse
 
 object MockData {
     val repositories = listOf(
-        Repository(
+        RepositoryResponse(
             id = 1,
             name = "smart-home-hub",
             owner = "IoTLabs",
@@ -17,7 +17,7 @@ object MockData {
             topics = listOf("iot", "smart-home", "android", "mqtt", "automation"),
             readme = "# Smart Home Hub\n\nПлатформа для управления устройствами умного дома через Android."
         ),
-        Repository(
+        RepositoryResponse(
             id = 2,
             name = "pixel-art-studio",
             owner = "CreativeApps",
@@ -30,7 +30,7 @@ object MockData {
             topics = listOf("pixel-art", "editor", "animation", "canvas", "graphics"),
             readme = "# Pixel Art Studio\n\nМобильный редактор для создания пиксельной графики и спрайтовых анимаций."
         ),
-        Repository(
+        RepositoryResponse(
             id = 3,
             name = "workout-tracker",
             owner = "FitDevTeam",
@@ -43,7 +43,7 @@ object MockData {
             topics = listOf("fitness", "health", "tracker", "charts", "android"),
             readme = "# Workout Tracker\n\nПриложение для отслеживания тренировок и визуализации прогресса."
         ),
-        Repository(
+        RepositoryResponse(
             id = 4,
             name = "recipe-book-app",
             owner = "KitchenDev",
@@ -56,7 +56,7 @@ object MockData {
             topics = listOf("recipes", "cooking", "food", "meal-planner", "android"),
             readme = "# Recipe Book\n\nПриложение с рецептами, фильтрацией по ингредиентам и автоматическим списком покупок."
         ),
-        Repository(
+        RepositoryResponse(
             id = 5,
             name = "markdown-notes",
             owner = "NotepadStudio",
@@ -69,7 +69,7 @@ object MockData {
             topics = listOf("notes", "markdown", "sync", "productivity", "editor"),
             readme = "# Markdown Notes\n\nРедактор заметок с поддержкой Markdown-разметки и синхронизацией через облако."
         ),
-        Repository(
+        RepositoryResponse(
             id = 6,
             name = "weather-forecast",
             owner = "SkylineApps",
@@ -82,7 +82,7 @@ object MockData {
             topics = listOf("weather", "forecast", "widgets", "notifications", "api"),
             readme = "# Weather Forecast\n\nТочный прогноз погоды с красивыми виджетами на рабочий стол."
         ),
-        Repository(
+        RepositoryResponse(
             id = 7,
             name = "language-flashcards",
             owner = "EduTechGroup",
@@ -95,7 +95,7 @@ object MockData {
             topics = listOf("education", "flashcards", "spaced-repetition", "languages", "learning"),
             readme = "# Language Flashcards\n\nКарточки для запоминания слов с алгоритмом интервального повторения."
         ),
-        Repository(
+        RepositoryResponse(
             id = 8,
             name = "budget-planner",
             owner = "FinApps",
@@ -108,7 +108,7 @@ object MockData {
             topics = listOf("finance", "budget", "expenses", "charts", "planner"),
             readme = "# Budget Planner\n\nУправление личными финансами с наглядными диаграммами."
         ),
-        Repository(
+        RepositoryResponse(
             id = 9,
             name = "podcast-player",
             owner = "AudioStream",
@@ -121,7 +121,7 @@ object MockData {
             topics = listOf("podcast", "audio", "player", "offline", "media"),
             readme = "# Podcast Player\n\nПроигрыватель подкастов со скачиванием эпизодов и управлением подписками."
         ),
-        Repository(
+        RepositoryResponse(
             id = 10,
             name = "travel-journal",
             owner = "WanderlustDev",
@@ -134,7 +134,7 @@ object MockData {
             topics = listOf("travel", "journal", "maps", "photos", "diary"),
             readme = "# Travel Journal\n\nДневник путешествий с привязкой к геолокации и фотоальбомами."
         ),
-        Repository(
+        RepositoryResponse(
             id = 11,
             name = "habit-builder",
             owner = "MindfulApps",
@@ -147,7 +147,7 @@ object MockData {
             topics = listOf("habits", "tracker", "reminders", "statistics", "self-improvement"),
             readme = "# Habit Builder\n\nФормирование полезных привычек с отслеживанием прогресса."
         ),
-        Repository(
+        RepositoryResponse(
             id = 12,
             name = "chess-online",
             owner = "GameCraft",
@@ -160,7 +160,7 @@ object MockData {
             topics = listOf("chess", "game", "multiplayer", "rating", "board-games"),
             readme = "# Chess Online\n\nМобильные шахматы с матчмейкингом и анализом партий."
         ),
-        Repository(
+        RepositoryResponse(
             id = 13,
             name = "music-visualizer",
             owner = "SoundWave",
@@ -173,7 +173,7 @@ object MockData {
             topics = listOf("music", "visualizer", "audio", "opengl", "effects"),
             readme = "# Music Visualizer\n\nВизуализация аудио с различными эффектами на основе OpenGL."
         ),
-        Repository(
+        RepositoryResponse(
             id = 14,
             name = "qr-scanner-pro",
             owner = "ScanTech",
@@ -186,7 +186,7 @@ object MockData {
             topics = listOf("qr-code", "barcode", "scanner", "camera", "utility"),
             readme = "# QR Scanner Pro\n\nБыстрый сканер QR-кодов и штрих-кодов с сохранением истории."
         ),
-        Repository(
+        RepositoryResponse(
             id = 15,
             name = "plant-care",
             owner = "GreenThumb",
@@ -199,7 +199,7 @@ object MockData {
             topics = listOf("plants", "garden", "watering", "schedule", "nature"),
             readme = "# Plant Care\n\nПриложение-помощник для ухода за домашними и садовыми растениями."
         ),
-        Repository(
+        RepositoryResponse(
             id = 16,
             name = "file-manager-lite",
             owner = "UtilityBox",
@@ -212,7 +212,7 @@ object MockData {
             topics = listOf("file-manager", "storage", "cloud", "files", "utility"),
             readme = "# File Manager Lite\n\nФайловый менеджер с поддержкой облачных сервисов."
         ),
-        Repository(
+        RepositoryResponse(
             id = 17,
             name = "sleep-sounds",
             owner = "RelaxApp",
@@ -225,7 +225,7 @@ object MockData {
             topics = listOf("sleep", "sounds", "meditation", "relax", "ambient"),
             readme = "# Sleep Sounds\n\nКоллекция расслабляющих звуков для улучшения сна."
         ),
-        Repository(
+        RepositoryResponse(
             id = 18,
             name = "city-guide",
             owner = "UrbanExplorer",
@@ -238,7 +238,7 @@ object MockData {
             topics = listOf("travel", "city", "guide", "maps", "tourism"),
             readme = "# City Guide\n\nИнтерактивный путеводитель с маршрутами и рекомендациями."
         ),
-        Repository(
+        RepositoryResponse(
             id = 19,
             name = "crypto-portfolio",
             owner = "BlockDev",
@@ -251,7 +251,7 @@ object MockData {
             topics = listOf("crypto", "blockchain", "portfolio", "trading", "finance"),
             readme = "# Crypto Portfolio\n\nОтслеживание портфеля криптовалют с актуальными котировками."
         ),
-        Repository(
+        RepositoryResponse(
             id = 20,
             name = "drawing-canvas",
             owner = "ArtSpace",

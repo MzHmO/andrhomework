@@ -10,15 +10,15 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.example.homework.presentation.screens.MainScreen
 import com.example.homework.presentation.screens.RepoDetailsScreen
-import com.example.homework.presentation.RepoViewModel
 
 
 @Composable
 fun MainApp(
-    navController: NavHostController,
-    viewModel: RepoViewModel
+    navController: NavHostController
 ) {
     var selectedTab by remember { mutableStateOf(0) }
 
@@ -28,10 +28,8 @@ fun MainApp(
     ) {
         composable(Screen.Main.route) {
             MainScreen(
-                viewModel = viewModel,
                 onRepoClick = { repo ->
-                    viewModel.selectRepository(repo)
-                    navController.navigate(Screen.RepoDetails.route)
+                    navController.navigate(Screen.RepoDetails.route + "/${repo.id}")
                 },
                 selectedTab = selectedTab,
                 onTabSelected = { tabIndex ->
@@ -40,23 +38,17 @@ fun MainApp(
             )
         }
 
-        composable(Screen.RepoDetails.route) {
-            val selectedRepo = viewModel.selectedRepository.collectAsState().value
-
-            LaunchedEffect(selectedRepo) {
-                if (selectedRepo == null) {
+        composable(
+            route = Screen.RepoDetails.route + "/{repoId}",
+            arguments = listOf(navArgument("repoId") { type = NavType.LongType })
+        ) { backStackEntry ->
+            val repoId = backStackEntry.arguments?.getLong("repoId") ?: return@composable
+            RepoDetailsScreen(
+                repoId = repoId,
+                onBackClick = {
                     navController.popBackStack()
                 }
-            }
-
-            if (selectedRepo != null) {
-                RepoDetailsScreen(
-                    viewModel = viewModel,
-                    onBackClick = {
-                        navController.popBackStack()
-                    }
-                )
-            }
+            )
         }
     }
 }

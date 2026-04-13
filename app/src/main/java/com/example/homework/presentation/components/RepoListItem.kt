@@ -17,7 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.homework.data.models.Repository
+import com.example.homework.presentation.models.RepoItemDisplayModel
 
 /**
  * Composable компонент для отображения элемента списка репозиториев
@@ -25,7 +25,7 @@ import com.example.homework.data.models.Repository
  */
 @Composable
 fun RepoListItem(
-    repository: Repository,
+    repository: RepoItemDisplayModel,
     onClick: () -> Unit
 ) {
     Card(
@@ -38,7 +38,7 @@ fun RepoListItem(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = "${repository.owner}/${repository.name}",
+                text = repository.fullName,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -59,7 +59,7 @@ fun RepoListItem(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "${repository.stars}",
+                        text = repository.stars,
                         style = MaterialTheme.typography.bodySmall
                     )
 

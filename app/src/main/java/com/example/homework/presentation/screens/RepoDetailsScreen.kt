@@ -29,14 +29,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
-import com.example.homework.presentation.RepoViewModel
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RepoDetailsScreen(
-    viewModel: RepoViewModel,
+    repoId: Long,
+    viewModel: com.example.homework.presentation.RepoDetailsViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
     onBackClick: () -> Unit
 ) {
+    androidx.compose.runtime.LaunchedEffect(repoId) {
+        viewModel.loadRepository(repoId)
+    }
+
     val selectedRepo = viewModel.selectedRepository.collectAsState().value
 
     if (selectedRepo == null) {

@@ -1,6 +1,8 @@
 package com.example.homework.presentation.screens
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.res.stringResource
+import com.example.homework.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -29,17 +31,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.homework.presentation.components.RepoListItem
-import com.example.homework.presentation.RepoViewModel
+import com.example.homework.presentation.models.RepoItemDisplayModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(
-    viewModel: RepoViewModel,
-    onRepoClick: (com.example.homework.data.models.Repository) -> Unit,
+    repositoriesViewModel: com.example.homework.presentation.RepositoriesViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
+    profileViewModel: com.example.homework.presentation.ProfileViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
+    settingsViewModel: com.example.homework.presentation.SettingsViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
+    onRepoClick: (com.example.homework.data.models.RepositoryResponse) -> Unit,
     selectedTab: Int,
     onTabSelected: (Int) -> Unit
 ) {
-    val repositories = viewModel.repositories.collectAsState().value
+    val repositories = repositoriesViewModel.repositories.collectAsState().value
 
     val content: @Composable (PaddingValues) -> Unit = { paddingValues ->
         when (selectedTab) {
@@ -54,7 +58,14 @@ fun MainScreen(
                     ) {
                         items(repositories) { repo ->
                             RepoListItem(
-                                repository = repo,
+                                repository = RepoItemDisplayModel(
+                                    id = repo.id,
+                                    fullName = "${repo.owner}/${repo.name}",
+                                    description = repo.description,
+                                    stars = repo.stars.toString(),
+                                    forks = repo.forks.toString(),
+                                    language = repo.language
+                                ),
                                 onClick = { onRepoClick(repo) }
                             )
                         }
@@ -88,10 +99,10 @@ fun MainScreen(
                 title = {
                     Text(
                         when (selectedTab) {
-                            0 -> "Репозитории GitHub"
-                            1 -> "Профиль"
-                            2 -> "Настройки"
-                            else -> "Репозитории GitHub"
+                            0 -> stringResource(id = R.string.tab_repositories)
+                            1 -> stringResource(id = R.string.tab_profile)
+                            2 -> stringResource(id = R.string.tab_settings)
+                            else -> stringResource(id = R.string.tab_repositories)
                         }
                     )
                 }
@@ -100,20 +111,20 @@ fun MainScreen(
         bottomBar = {
             NavigationBar {
                 NavigationBarItem(
-                    icon = { Icon(Icons.Default.Info, contentDescription = "Репозитории") },
-                    label = { Text("Репозитории") },
+                    icon = { Icon(Icons.Default.Info, contentDescription = stringResource(id = R.string.tab_repositories)) },
+                    label = { Text(stringResource(id = R.string.tab_repositories)) },
                     selected = selectedTab == 0,
                     onClick = { onTabSelected(0) }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Default.Person, contentDescription = "Профиль") },
-                    label = { Text("Профиль") },
+                    icon = { Icon(Icons.Default.Person, contentDescription = stringResource(id = R.string.tab_profile)) },
+                    label = { Text(stringResource(id = R.string.tab_profile)) },
                     selected = selectedTab == 1,
                     onClick = { onTabSelected(1) }
                 )
                 NavigationBarItem(
-                    icon = { Icon(Icons.Default.Settings, contentDescription = "Настройки") },
-                    label = { Text("Настройки") },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = stringResource(id = R.string.tab_settings)) },
+                    label = { Text(stringResource(id = R.string.tab_settings)) },
                     selected = selectedTab == 2,
                     onClick = { onTabSelected(2) }
                 )
