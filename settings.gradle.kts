@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "DZandroid"
 include(":app")
+include(":feature:profile")
  
